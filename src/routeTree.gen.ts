@@ -12,9 +12,11 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as StudioRouteImport } from './routes/studio'
+import { Route as ApiAdminRouteImport } from './routes/api/admin'
 import { Route as ApiGenerateRouteImport } from './routes/api/generate'
 import { Route as StudioIndexRouteImport } from './routes/studio/index'
 import { Route as StudioAppRouteImport } from './routes/studio/$app'
+import { Route as StudioAdminRouteImport } from './routes/studio/admin'
 import { Route as ApiJobsIdRouteImport } from './routes/api/jobs.$id'
 
 const IndexRoute = IndexRouteImport.update({
@@ -32,6 +34,11 @@ const StudioRoute = StudioRouteImport.update({
   path: '/studio',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiAdminRoute = ApiAdminRouteImport.update({
+  id: '/api/admin',
+  path: '/api/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiGenerateRoute = ApiGenerateRouteImport.update({
   id: '/api/generate',
   path: '/api/generate',
@@ -47,6 +54,11 @@ const StudioAppRoute = StudioAppRouteImport.update({
   path: '/$app',
   getParentRoute: () => StudioRoute,
 } as any)
+const StudioAdminRoute = StudioAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => StudioRoute,
+} as any)
 const ApiJobsIdRoute = ApiJobsIdRouteImport.update({
   id: '/api/jobs/$id',
   path: '/api/jobs/$id',
@@ -57,16 +69,20 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/studio': typeof StudioRouteWithChildren
+  '/api/admin': typeof ApiAdminRoute
   '/api/generate': typeof ApiGenerateRoute
   '/studio/$app': typeof StudioAppRoute
+  '/studio/admin': typeof StudioAdminRoute
   '/studio/': typeof StudioIndexRoute
   '/api/jobs/$id': typeof ApiJobsIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/api/admin': typeof ApiAdminRoute
   '/api/generate': typeof ApiGenerateRoute
   '/studio/$app': typeof StudioAppRoute
+  '/studio/admin': typeof StudioAdminRoute
   '/studio': typeof StudioIndexRoute
   '/api/jobs/$id': typeof ApiJobsIdRoute
 }
@@ -75,8 +91,10 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/studio': typeof StudioRouteWithChildren
+  '/api/admin': typeof ApiAdminRoute
   '/api/generate': typeof ApiGenerateRoute
   '/studio/$app': typeof StudioAppRoute
+  '/studio/admin': typeof StudioAdminRoute
   '/studio/': typeof StudioIndexRoute
   '/api/jobs/$id': typeof ApiJobsIdRoute
 }
@@ -86,16 +104,20 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/studio'
+    | '/api/admin'
     | '/api/generate'
     | '/studio/$app'
+    | '/studio/admin'
     | '/studio/'
     | '/api/jobs/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/auth'
+    | '/api/admin'
     | '/api/generate'
     | '/studio/$app'
+    | '/studio/admin'
     | '/studio'
     | '/api/jobs/$id'
   id:
@@ -103,8 +125,10 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/studio'
+    | '/api/admin'
     | '/api/generate'
     | '/studio/$app'
+    | '/studio/admin'
     | '/studio/'
     | '/api/jobs/$id'
   fileRoutesById: FileRoutesById
@@ -113,6 +137,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthRoute: typeof AuthRoute
   StudioRoute: typeof StudioRouteWithChildren
+  ApiAdminRoute: typeof ApiAdminRoute
   ApiGenerateRoute: typeof ApiGenerateRoute
   ApiJobsIdRoute: typeof ApiJobsIdRoute
 }
@@ -140,6 +165,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StudioRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/admin': {
+      id: '/api/admin'
+      path: '/api/admin'
+      fullPath: '/api/admin'
+      preLoaderRoute: typeof ApiAdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/generate': {
       id: '/api/generate'
       path: '/api/generate'
@@ -161,6 +193,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StudioAppRouteImport
       parentRoute: typeof StudioRoute
     }
+    '/studio/admin': {
+      id: '/studio/admin'
+      path: '/admin'
+      fullPath: '/studio/admin'
+      preLoaderRoute: typeof StudioAdminRouteImport
+      parentRoute: typeof StudioRoute
+    }
     '/api/jobs/$id': {
       id: '/api/jobs/$id'
       path: '/api/jobs/$id'
@@ -173,11 +212,13 @@ declare module '@tanstack/react-router' {
 
 interface StudioRouteChildren {
   StudioAppRoute: typeof StudioAppRoute
+  StudioAdminRoute: typeof StudioAdminRoute
   StudioIndexRoute: typeof StudioIndexRoute
 }
 
 const StudioRouteChildren: StudioRouteChildren = {
   StudioAppRoute: StudioAppRoute,
+  StudioAdminRoute: StudioAdminRoute,
   StudioIndexRoute: StudioIndexRoute,
 }
 
@@ -188,6 +229,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthRoute: AuthRoute,
   StudioRoute: StudioRouteWithChildren,
+  ApiAdminRoute: ApiAdminRoute,
   ApiGenerateRoute: ApiGenerateRoute,
   ApiJobsIdRoute: ApiJobsIdRoute,
 }

@@ -29,6 +29,8 @@ ArtCraft's crafting studio (v0.41.1), rebuilt as a Lovable web app with:
 
 **Live:** Create Image, Create Video, Edit Image, Remove Background, Angles.
 
+**Admin:** `gpravin1308@gmail.com` becomes admin automatically on first sign-in (`admin_emails` table). Admins get `/studio/admin` for live markup, credit grants and the ledger.
+
 **Still being ported from ArtCraft:** Audio, Image to 3D Object and World, Frame Extractor, Background Change, Storyboard, Moodboard, Video Editor, 2D Image Editor, 3D Stage.
 
 ## Develop

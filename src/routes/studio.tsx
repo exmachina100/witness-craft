@@ -1,7 +1,7 @@
 // Studio shell — ArtCraft's MainApp chrome (top bar + app rail) in Witness styling.
 // Signed-out visitors are sent to the Lovable login.
 import { createFileRoute, Link, Outlet, useNavigate, useRouterState } from "@tanstack/react-router";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useCredits, useSession } from "@/lib/session";
 import { APPS } from "@/lib/apps";
@@ -14,6 +14,11 @@ function StudioShell() {
   const navigate = useNavigate();
   const path = useRouterState({ select: (s) => s.location.pathname });
   const { balance } = useCredits(session?.user.id);
+  const [isAdmin, setIsAdmin] = useState(false);
+  useEffect(() => {
+    if (!session) return;
+    supabase.rpc("has_role", { _user_id: session.user.id, _role: "admin" }).then(({ data }) => setIsAdmin(Boolean(data)));
+  }, [session]);
 
   useEffect(() => {
     if (session === null && path.startsWith("/studio")) navigate({ to: "/auth", search: { next: path } });
@@ -56,6 +61,9 @@ function StudioShell() {
           <span className="w-chip" title="Credit balance">
             <span className="text-[var(--color-brand)]">◆</span> {balance ?? "—"} CR
           </span>
+          {isAdmin && (
+            <Link to="/studio/admin" className="w-chip" activeProps={{ "data-on": "true" } as never}>Admin</Link>
+          )}
           <button className="w-chip" onClick={toggleTheme}>Theme</button>
           <button className="w-chip" onClick={() => supabase.auth.signOut().then(() => navigate({ to: "/" }))}>
             Sign out
