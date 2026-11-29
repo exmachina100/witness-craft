@@ -1,0 +1,13 @@
+Witness Craft
+=============
+
+Witness Craft is derived from ArtCraft v0.41.1 (tag artcraft-v0.41.1,
+https://github.com/storytold/artcraft), Copyright Storyteller and the ArtCraft
+contributors, dual-licensed under the Apache License 2.0 and the MIT License.
+
+Changes from ArtCraft: the Tauri desktop app is rebuilt as a TanStack Start web
+app; ArtCraft's Storyteller login, credits and pricing modals are replaced by
+Lovable Cloud authentication and a Witness credit ledger; provider calls go to
+Kie and Google Gemini; the interface uses the Witness AI design system.
+
+Witness Craft is not affiliated with or endorsed by ArtCraft or Storyteller.

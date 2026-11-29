@@ -1,0 +1,122 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+/* Witness AI design system, carried into Witness Craft.
+   Paper-white workstation in light mode, warm near-black in dark mode,
+   one red-orange accent, monospace uppercase labels, hairline borders. */
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --color-brand: #e03c0c;
+  --color-brand-soft: rgba(224, 60, 12, 0.1);
+  --color-paper: #f5f3ee;
+  --color-panel: #ffffff;
+  --color-ink: #141414;
+  --color-ink-2: #55524c;
+  --color-ink-3: #8a867f;
+  --color-line: #d9d5cc;
+  --color-night: #0c0c0e;
+  --color-night-panel: #141416;
+  --color-night-line: #26262a;
+
+  --font-sans: "Geist", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Archivo", "Geist", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-brand: "Jockey One", sans-serif;
+  --font-mark: "Tiny5", monospace;
+
+  --animate-shimmer: shimmer 1.6s linear infinite;
+  @keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+  }
+}
+
+.dark {
+  --color-brand: #ff4a17;
+  --color-brand-soft: rgba(255, 74, 23, 0.14);
+}
+
+@layer base {
+  html { -webkit-font-smoothing: antialiased; }
+  body {
+    font-family: var(--font-sans);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    margin: 0;
+  }
+  .dark body { background: var(--color-night); color: #ece8e1; }
+  * { border-color: var(--color-line); }
+  .dark * { border-color: var(--color-night-line); }
+  ::selection { background: var(--color-brand); color: #fff; }
+}
+
+/* ---- Witness primitives ------------------------------------------------ */
+
+/* Kicker / meta label: "SYSTEM_ONLINE // CANVAS READY" */
+.w-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-ink-3);
+}
+.w-brand-word { font-family: var(--font-brand); letter-spacing: 0.02em; }
+.w-brand-mark { font-family: var(--font-mark); line-height: 1; color: var(--color-brand); }
+
+.w-panel { background: var(--color-panel); border: 1px solid var(--color-line); }
+.dark .w-panel { background: var(--color-night-panel); border-color: var(--color-night-line); }
+
+.w-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  padding: 0.7rem 1.1rem; border: 1px solid var(--color-ink);
+  transition: background-color 120ms, color 120ms, opacity 120ms;
+}
+.w-btn:hover { background: var(--color-ink); color: var(--color-paper); }
+.dark .w-btn { border-color: #ece8e1; }
+.dark .w-btn:hover { background: #ece8e1; color: var(--color-night); }
+.w-btn-primary { background: var(--color-brand); border-color: var(--color-brand); color: #fff; }
+.w-btn-primary:hover { background: var(--color-brand); color: #fff; opacity: 0.9; }
+.w-btn:disabled { opacity: 0.45; pointer-events: none; }
+
+.w-input {
+  width: 100%; background: transparent; border: 1px solid var(--color-line);
+  padding: 0.6rem 0.75rem; font-family: var(--font-mono); font-size: 13px;
+}
+.w-input:focus { outline: none; border-color: var(--color-brand); }
+
+.w-chip {
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 0.35rem 0.6rem; border: 1px solid var(--color-line); color: var(--color-ink-2);
+}
+.w-chip[data-on="true"] { background: var(--color-brand); border-color: var(--color-brand); color: #fff; }
+.dark .w-chip { color: #b9b4ab; }
+
+/* Faint blueprint grid used behind canvases and the landing hero. */
+.w-grid {
+  background-image:
+    linear-gradient(to right, rgba(20, 20, 20, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 20, 20, 0.05) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.dark .w-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+}
+
+/* Render-frame corner ticks. */
+.w-frame { position: relative; }
+.w-frame::before, .w-frame::after {
+  content: ""; position: absolute; width: 10px; height: 10px; border-color: var(--color-brand); pointer-events: none;
+}
+.w-frame::before { top: -1px; left: -1px; border-top: 2px solid; border-left: 2px solid; }
+.w-frame::after { bottom: -1px; right: -1px; border-bottom: 2px solid; border-right: 2px solid; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-shimmer { animation: none; }
+}
